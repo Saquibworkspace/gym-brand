@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;700&display=swap');
+
+/* Base Container */
+.hero-boxer-container {
+    width: 100%;
+    min-height: 100vh; /* Changed to min-height for mobile scrolling */
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    background-image: url('https://netizensstore.com/gymfit_theme/html/boxing/assets/images/banner-back2.webp');
+    background-size: cover;
+    background-position: center;
+}
+
+/* Layout Grid */
+.hero-content-grid {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 0.5fr; /* Desktop layout */
+    align-items: center;
+    padding: 0 5%;
+}
+
+/* Typography */
+.main-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(3rem, 8vw, 7rem); /* Responsive font size */
+    line-height: 0.85;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+.main-title span {
+    background: linear-gradient(90deg, #ffffff, #098d16);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-para {
+    font-size: 1rem;
+    color: #cccccc;
+    line-height: 1.6;
+    max-width: 600px;
+}
+
+/* Boxer Image */
+.boxer-img {
+    height: auto;
+    max-width: 100%;
+    position: absolute;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-26%);
+    z-index: 5;
+}
+
+/* Stats Section */
+.stats-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+    text-align: right;
+}
+
+.stat-item h2 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: #098d16;
+    margin: 0;
+}
+
+.stat-item p {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+
+/* For Tablets (1024px and below) */
+@media (max-width: 1024px) {
+    .hero-content-grid {
+        grid-template-columns: 1fr 1fr; /* 2 columns only */
+        gap: 30px;
+    }
+    
+    .stats-panel {
+        grid-column: 1 / span 2; /* Stats move to bottom */
+        flex-direction: row;
+        justify-content: space-around;
+        text-align: center;
+        margin-top: 50px;
+    }
+
+    .boxer-img {
+        transform: translateX(-10%); /* Adjust position for tablet */
+        top: -100px;
+    }
+}
+
+/* For Mobile (768px and below) */
+@media (max-width: 768px) {
+    .hero-boxer-container {
+        padding-top: 80px;
+        padding-bottom: 40px;
+        height: auto; /* Content will dictate height */
+    }
+
+    .hero-content-grid {
+        display: flex;
+        flex-direction: column; /* Stack elements vertically */
+        text-align: center;
+    }
+
+    .main-title {
+        font-size: 3.5rem;
+    }
+
+    .hero-para {
+        margin: 0 auto 40px auto;
+    }
+
+    .boxer-panel {
+        width: 100%;
+        height: 400px; /* Give space for the absolute image */
+        position: relative;
+    }
+
+    .boxer-img {
+        position: relative; /* Change to relative so it fits in the flow */
+        top: 0;
+        left: 0;
+        transform: none;
+        width: 130%; /* Make it pop out */
+        margin-left: -15%;
+    }
+
+    .stats-panel {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        width: 100%;
+        margin-top: 30px;
+    }
+
+    .stat-item:last-child {
+        grid-column: 1 / span 2; /* Last stat centered */
+    }
+
+    .stat-item h2 {
+        font-size: 3rem;
+    }
+}
